@@ -3,7 +3,7 @@
 Cyble Threat Intel is an integration which will help users to fetch Cyble's TAXII Feed service into Environment.
 
 - Name `cyble-vision`, version 1.1.0
-- Publisher: Fortinet
+- Publisher: Community
 - Category: Threat Intelligence
 - `cs_approved`: false
 

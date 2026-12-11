@@ -2,8 +2,8 @@
   "name": "cyble-vision",
   "label": "Cyble Vision",
   "version": "1.1.0",
-  "description": "Cyble Threat Intel is an integration which will help users to fetch Cyble\u0027s TAXII Feed service into Environment.",
-  "publisher": "Fortinet",
+  "description": "Connects FortiSOAR to the Cyble Vision API to fetch threat indicators (IOCs) and alerts, list and read threat advisories, look up CVE details and company IP asset details, list services and companies, add comments to Cyble alerts, and run custom API requests.",
+  "publisher": "Community",
   "cs_approved": false,
   "cs_compatible": true,
   "category": "Threat Intelligence",
@@ -22,7 +22,7 @@
       "indicators"
     ]
   },
-  "help_online": "https://github.com/fortinet-fortisoar/connector-cyble-vision/blob/release/1.0.0/docs/cyblevision.md",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.1.0/cyble-vision",
   "configuration": {
     "fields": [
       {
@@ -168,7 +168,7 @@
     {
       "operation": "fetch_alerts",
       "title": "Fetch Alerts",
-      "description": "Retrieves alerts based on the start time, end time, limit, offset other parameters that you have specified.",
+      "description": "Retrieves Cyble Vision alerts created within an optional time window, filtered by severity, status and service, sorted by creation time and capped at the requested number of results.",
       "category": "investigation",
       "annotation": "fetch_alerts",
       "enabled": true,
@@ -185,7 +185,8 @@
           "options": [
             "asc",
             "desc"
-          ]
+          ],
+          "description": "Sort direction for alerts by creation time: asc for oldest first or desc for newest first. Defaults to desc."
         },
         {
           "title": "Start Time",
@@ -194,7 +195,8 @@
           "required": false,
           "visible": true,
           "editable": true,
-          "tooltip": "(Optional) Specify the start date and time from when to retrieve the alerts from Cyble Vision."
+          "tooltip": "(Optional) Specify the start date and time from when to retrieve the alerts from Cyble Vision.",
+          "description": "Optional start of the time window. Alerts created on or after this date and time are returned."
         },
         {
           "title": "End Time",
@@ -203,7 +205,8 @@
           "required": false,
           "visible": true,
           "editable": true,
-          "tooltip": "(Optional) Specify the end date and time till when to retrieve the list of alerts from Cyble Vision."
+          "tooltip": "(Optional) Specify the end date and time till when to retrieve the list of alerts from Cyble Vision.",
+          "description": "Optional end of the time window. Alerts created on or before this date and time are returned."
         },
         {
           "title": "Severity",
@@ -217,7 +220,8 @@
             "HIGH",
             "MEDIUM",
             "LOW"
-          ]
+          ],
+          "description": "Optional list of alert severities to include (HIGH, MEDIUM, LOW). Leave empty to include all severities."
         },
         {
           "title": "Status",
@@ -233,7 +237,8 @@
             "UNDER_REVIEW",
             "INFORMATIONAL"
           ],
-          "value": ""
+          "value": "",
+          "description": "Optional list of alert statuses to include (VIEWED, UNREVIEWED, CONFIRMED_INCIDENT, UNDER_REVIEW, INFORMATIONAL). Leave empty to include all statuses."
         },
         {
           "title": "Service",
@@ -285,7 +290,8 @@
             "Cyble Research Labs Advisory",
             "Cyble Research Labs",
             "News Flash"
-          ]
+          ],
+          "description": "Optional Cyble Vision service that generated the alerts, for example Data Breaches or Darkweb Marketplaces. Leave empty to include all services."
         },
         {
           "title": "Limit",
@@ -295,7 +301,8 @@
           "visible": true,
           "editable": true,
           "value": 50,
-          "tooltip": "The maximum number of results to return. Default value is 50."
+          "tooltip": "The maximum number of results to return. Default value is 50.",
+          "description": "Maximum number of alerts to return. Defaults to 50."
         }
       ],
       "open": false,
@@ -304,7 +311,7 @@
     {
       "operation": "fetch_services",
       "title": "Fetch Services",
-      "description": "Retrieves services based on the start time, end time, limit, offset other parameters that you have specified.",
+      "description": "Retrieves the list of Cyble Vision monitoring services, each with its display name and internal name.",
       "category": "investigation",
       "annotation": "fetch_services",
       "enabled": true,
@@ -327,23 +334,25 @@
       "parameters": [
         {
           "title": "From",
-          "type": "date",
+          "type": "datetime",
           "name": "from",
           "required": false,
           "visible": true,
           "editable": true,
           "value": "2025-01-10T09:00:00.000000Z",
-          "tooltip": "Starting date range for which advisories should be retrieved."
+          "tooltip": "Starting date range for which advisories should be retrieved.",
+          "description": "Start date of the publication range for advisories, in UTC. Only the date part is sent to Cyble Vision."
         },
         {
           "title": "To",
-          "type": "date",
+          "type": "datetime",
           "name": "to",
           "required": false,
           "visible": true,
           "editable": true,
           "value": "2025-01-11T09:00:00.000000Z",
-          "tooltip": "End date range for which advisories should be retrieved."
+          "tooltip": "End date range for which advisories should be retrieved.",
+          "description": "End date of the publication range for advisories, in UTC. Only the date part is sent to Cyble Vision."
         },
         {
           "title": "Sort By",
@@ -353,7 +362,8 @@
           "visible": true,
           "editable": true,
           "value": "publish_date",
-          "tooltip": "The field to sort the advisories by. Possible values: publish_date."
+          "tooltip": "The field to sort the advisories by. Possible values: publish_date.",
+          "description": "Field to sort advisories by. Cyble Vision supports publish_date."
         },
         {
           "title": "Order",
@@ -367,7 +377,8 @@
           "options": [
             "asc",
             "desc"
-          ]
+          ],
+          "description": "Sort order for advisories: asc for ascending or desc for descending."
         },
         {
           "title": "Limit",
@@ -377,7 +388,8 @@
           "visible": true,
           "editable": true,
           "value": 10,
-          "tooltip": "The maximum number of advisories to retrieve per request. Default: 10."
+          "tooltip": "The maximum number of advisories to retrieve per request. Default: 10.",
+          "description": "Maximum number of advisories to retrieve per request. Defaults to 10."
         },
         {
           "title": "Page",
@@ -387,7 +399,8 @@
           "visible": true,
           "editable": true,
           "value": 1,
-          "tooltip": "The page number of the results to retrieve. Default: 1."
+          "tooltip": "The page number of the results to retrieve. Default: 1.",
+          "description": "Page number of the advisory results to retrieve, starting at 1. Defaults to 1."
         },
         {
           "title": "Custom Tags",
@@ -397,7 +410,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "Custom tags to filter advisories. Commas can separate multiple values."
+          "tooltip": "Custom tags to filter advisories. Commas can separate multiple values.",
+          "description": "Optional custom tags to filter advisories by. Separate multiple tags with commas."
         },
         {
           "title": "Countries",
@@ -407,7 +421,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "Countries to filter advisories. Commas can separate multiple values."
+          "tooltip": "Countries to filter advisories. Commas can separate multiple values.",
+          "description": "Optional countries to filter advisories by. Separate multiple countries with commas."
         },
         {
           "title": "Vulnerabilities",
@@ -417,7 +432,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "Vulnerabilities to filter advisories. Commas can separate multiple values."
+          "tooltip": "Vulnerabilities to filter advisories. Commas can separate multiple values.",
+          "description": "Optional vulnerability identifiers, such as CVE IDs, to filter advisories by. Separate multiple values with commas."
         }
       ],
       "open": false,
@@ -438,7 +454,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "Get advisory details using Advisory ID"
+          "tooltip": "Get advisory details using Advisory ID",
+          "description": "ID of the Cyble Vision advisory to retrieve. Use List Advisories to find advisory IDs."
         }
       ],
       "open": false,
@@ -468,15 +485,17 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "the Company UUID - Cyble Vision registered companies"
+          "tooltip": "the Company UUID - Cyble Vision registered companies",
+          "description": "UUID of the company registered in Cyble Vision whose attack surface data contains the IP address."
         },
         {
           "title": "Address IP",
-          "type": "ipv4",
+          "type": "text",
           "name": "addressIP",
           "required": true,
           "visible": true,
-          "editable": true
+          "editable": true,
+          "description": "IPv4 address to look up. Returns domain information, geolocation, SSL details and risk assessment for the address."
         }
       ],
       "open": false,
@@ -485,7 +504,7 @@
     {
       "title": "Add Comment to Alert",
       "operation": "add_comment_to_alert",
-      "description": "Add Comment to Alert",
+      "description": "Adds a comment to an existing Cyble Vision alert, identified by its alert ID.",
       "annotation": "add_comment_to_alert",
       "parameters": [
         {
@@ -496,7 +515,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "The unique identifier of the alert for which you want to add comments"
+          "tooltip": "The unique identifier of the alert for which you want to add comments",
+          "description": "ID of the Cyble Vision alert to comment on."
         },
         {
           "title": "Comment",
@@ -506,11 +526,12 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "An optional parameter for creating a new comment. Use this parameter to specify the comment content you want to add to the alert."
+          "tooltip": "An optional parameter for creating a new comment. Use this parameter to specify the comment content you want to add to the alert.",
+          "description": "Text of the comment to add to the alert."
         }
       ],
       "open": false,
-      "category": "utilities"
+      "category": "miscellaneous"
     },
     {
       "title": "Fetch CVE Details",
@@ -526,7 +547,8 @@
           "visible": true,
           "editable": true,
           "value": "",
-          "tooltip": "CVE identifier for the specific vulnerability you want to retrieve details for."
+          "tooltip": "CVE identifier for the specific vulnerability you want to retrieve details for.",
+          "description": "CVE identifier of the vulnerability to look up, for example CVE-2024-3400."
         }
       ],
       "open": false,
